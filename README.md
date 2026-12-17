@@ -4,7 +4,7 @@ A working prototype of a train booking application for **IpswichRail**, a fictit
 
 | | |
 |---|---|
-| **Live demo** | `https://<your-service>.onrender.com` *(add after deployment)* |
+| **Live demo** | https://ipswichrail-e40c.onrender.com |
 | **Team** | Dhruval (S331855), Project Manager / Scrum Master · Aayan (S340700), Technical Lead / Back-end · Gurwinder (S341364), Front-end / UI-UX |
 | **Method** | Scrum (3 × 1-week sprints) with a Kanban board |
 | **Stack** | React 19 (Vite) · Node.js 22 / Express 4 · SQLite · JWT auth |
