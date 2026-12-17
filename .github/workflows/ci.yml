@@ -1,0 +1,34 @@
+name: CI
+
+# Runs on every push and pull request to main and develop.
+# Each step checks whether that part of the project exists yet, so the
+# pipeline stays green while the repository is built up branch by branch.
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: API install and tests
+        run: |
+          if [ ! -f server/package.json ]; then echo "No API yet - skipped"; exit 0; fi
+          npm ci --prefix server
+          if [ -d server/tests ]; then npm test --prefix server; else echo "No API tests yet - skipped"; fi
+
+      - name: UI install, lint, tests and build
+        run: |
+          if [ ! -f client/package.json ]; then echo "No React app yet - skipped"; exit 0; fi
+          npm ci --include=dev --prefix client
+          npm run lint --prefix client
+          if [ -d client/src/test ]; then npm test --prefix client; else echo "No UI tests yet - skipped"; fi
+          if [ -f client/src/App.jsx ]; then npm run build --prefix client; else echo "App shell not added yet - build skipped"; fi
